@@ -9,6 +9,15 @@
   onHeaderScroll();
   window.addEventListener("scroll", onHeaderScroll, { passive: true });
 
+  /* Back to top links (works even when the hash is already #top) */
+  document.querySelectorAll('a[href="#top"]').forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+    });
+  });
+
   /* Mobile nav */
   const navToggle = document.querySelector(".nav-toggle");
   const nav = document.querySelector(".nav");
