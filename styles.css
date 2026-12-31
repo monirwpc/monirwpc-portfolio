@@ -115,6 +115,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .btn--dark { background: var(--ink); color: var(--paper); }
 .btn--dark:hover { background: #2a2a2a; }
 
+.btn--outline {
+  border: 1.5px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+}
+.btn--outline:hover { background: var(--ink); color: var(--paper); }
+.btn__icon { flex: none; }
+
 /* ---------------------------------------------------------------
    Header
 ---------------------------------------------------------------- */
@@ -606,10 +614,11 @@ html.js [data-reveal].is-visible {
 .project {
   display: flex;
   flex-direction: column;
-  padding: 16px 16px 22px;
+  padding: 0 0 22px;
   background: var(--paper-soft);
   border: 1.5px solid var(--hairline);
   border-radius: var(--radius-md);
+  overflow: hidden;
   transition: border-color .25s ease, transform .25s ease;
 }
 .project:hover {
@@ -623,9 +632,9 @@ html.js [data-reveal].is-visible {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 10;
-  border-radius: 14px;
+  border: 0;
+  border-radius: 0;
   overflow: hidden;
-  border: 1px solid rgba(17, 17, 17, .1);
   background: #ECE8DF;
   text-align: left;
 }
@@ -663,6 +672,7 @@ html.js [data-reveal].is-visible {
   align-items: flex-start;
   flex: 1;
   min-width: 0;
+  padding: 0 18px;
 }
 .project__title {
   font-family: var(--font-display);
